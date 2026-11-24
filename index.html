@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andrea de los Reyes Moros · Auditora</title>
+<meta name="description" content="Auditora externa especializada en auditoría financiera del sector público. CV y calculadora de importancia relativa según la Norma Técnica de la IGAE.">
+<meta name="author" content="Andrea de los Reyes Moros">
+<!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp…) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrea de los Reyes Moros · Auditora">
+<meta property="og:description" content="Auditoría financiera y sector público. CV y calculadora de materialidad según la NTIR de la IGAE.">
+<meta property="og:url" content="https://andrearmoros.github.io/personal-website/">
+<meta property="og:image" content="https://andrearmoros.github.io/personal-website/img/foto.jpg">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23163a70'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <a class="brand" href="#inicio">Andrea de los Reyes Moros</a>
+  <div class="navr">
+   <nav aria-label="Menú"><a href="#inicio" id="nh" data-i="nav.home"></a><a href="#materialidad" id="nm" data-i="nav.mat"></a></nav>
+   <div class="lg" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
+  </div>
+ </div>
+</header>
+<div class="sticky" id="stk" hidden aria-hidden="true"><span>CIREF <b id="sg"></b></span><span>CIRET <b id="se"></b></span><span>ICI <b id="st"></b></span></div>
+
+<main>
+<!-- ============ INICIO ============ -->
+<div class="view" id="v-home">
+ <section class="band cover">
+  <div class="wrap cv1">
+   <div class="ph">AR<img id="foto" src="img/foto.jpg" alt="Andrea de los Reyes Moros"></div>
+   <div>
+    <h1>Andrea de los Reyes Moros</h1>
+    <p class="role" data-i="role"></p>
+    <p class="meta"><span>Córdoba, España</span><span>andrearmoros03@gmail.com</span><span><a href="https://www.linkedin.com/in/andrea-de-los-reyes-moros-466a532b4/" style="color:#fff">LinkedIn</a></span></p>
+    <p class="d" data-i="p1"></p>
+    <p class="d" data-i="p2"></p>
+    <ul class="chips" id="chips"></ul>
+    <div class="acts">
+     <details class="dd" id="tmenu">
+      <summary class="btn"><span data-i="cta"></span><svg class="car" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary>
+      <ul class="ddm" id="tlist"></ul>
+     </details>
+     <a class="btn ghost" id="cvbtn" href="docs/CV.pdf" download hidden data-i="cvdl"></a>
+     <a class="btn ghost" href="https://www.linkedin.com/in/andrea-de-los-reyes-moros-466a532b4/">LinkedIn</a>
+     <button type="button" class="btn ghost" id="cmail" data-i="copymail"></button>
+     <span class="ok" id="mok" aria-live="polite"></span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap">
+   <h2 data-i="tools.h"></h2>
+   <div class="tools">
+    <div class="tc main">
+     <div>
+      <h3 data-i="tools.mh"></h3>
+      <p data-i="tools.mp"></p>
+      <a class="btn" href="#materialidad" data-i="tools.mb"></a>
+     </div>
+     <div class="mini" aria-hidden="true">
+      <div><span>CIREF</span><i style="width:100%"></i></div>
+      <div><span>CIRET</span><i style="width:75%;opacity:.75"></i></div>
+      <div><span>ICI</span><i style="width:5%;opacity:.5"></i></div>
+     </div>
+    </div>
+    <div class="tc">
+     <h3 data-i="tools.nh"></h3>
+     <ul class="next" id="next"></ul>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band" style="padding-top:0">
+  <div class="wrap">
+   <h2 data-i="cv.h"></h2>
+   <div class="cvg" id="cv"></div>
+  </div>
+ </section>
+</div>
+
+<!-- ============ CALCULADORA DE MATERIALIDAD ============ -->
+<div class="view" id="v-mat" hidden>
+ <section class="band">
+  <div class="wrap">
+   <a class="back" href="#inicio" data-i="back"></a>
+   <h1 data-i="m.h"></h1>
+   <p class="lede" data-i="m.lede"></p>
+   <div class="tool">
+    <form class="steps" id="frm" autocomplete="off">
+     <div class="panel">
+      <h3 data-i="m.s1"></h3><p class="sub" data-i="m.s1p"></p>
+      <div class="row2">
+       <div class="f"><label for="ename" data-i="m.ent"></label><input type="text" id="ename"></div>
+       <div class="f"><label for="fy" data-i="m.fy"></label><input type="text" id="fy" inputmode="numeric" class="num"></div>
+      </div>
+      <div class="f"><label for="etype" data-i="m.type"></label><select id="etype"></select></div>
+      <div id="refw" class="f" style="display:none"><span class="lab" data-i="m.ref"></span><div class="seg two" id="refs"></div></div>
+      <div class="crit" id="crit"></div>
+      <label class="chk"><input type="checkbox" id="prev"> <span data-i="m.prev"></span></label>
+      <p class="size" id="size"></p>
+     </div>
+     <div class="panel">
+      <h3 data-i="m.s2"></h3><p class="sub" data-i="m.s2p"></p>
+      <div class="amts" id="amts"></div>
+     </div>
+     <div class="panel">
+      <h3 data-i="m.s3"></h3><p class="sub" data-i="m.s3p"></p>
+      <div id="facs"></div>
+     </div>
+     <div class="panel">
+      <h3 data-i="m.s4"></h3><p class="sub" data-i="m.s4p"></p>
+      <div class="f"><label for="ici" data-i="m.icil"></label><select id="ici"></select></div>
+      <label class="chk"><input type="checkbox" id="rnd"> <span data-i="m.rnd"></span></label>
+      <button type="button" class="btn ghost" id="reset" data-i="m.reset"></button>
+     </div>
+    </form>
+    <div class="res">
+     <div class="card">
+      <div class="lab" data-i="m.rh"></div>
+      <div class="big" id="rg">0</div>
+      <p id="rgs"></p>
+      <div style="margin-top:16px">
+       <div class="lv"><div class="t">CIREF<span data-i="m.ap18"></span></div><div class="track"><i id="b1" style="background:var(--blue)"></i></div><div class="v" id="v1"></div></div>
+       <div class="lv"><div class="t">CIRET<span id="l2"></span></div><div class="track"><i id="b2" style="background:var(--ink)"></i></div><div class="v" id="v2"></div></div>
+       <div class="lv"><div class="t">ICI<span id="l3"></span></div><div class="track"><i id="b3" style="background:var(--mut)"></i></div><div class="v" id="v3"></div></div>
+      </div>
+      <div style="margin-top:14px">
+       <div class="lab" data-i="m.sch"></div>
+       <div class="scale" id="scale"></div>
+       <div class="sl"><span data-i="m.lo"></span><span data-i="m.hi"></span></div>
+      </div>
+     </div>
+     <div class="warn" id="warn"></div>
+     <div class="card concl">
+      <div class="lab" style="margin-bottom:8px" data-i="m.ch"></div>
+      <p id="ctext"></p>
+      <div class="cbar"><button type="button" class="btn" id="copy" data-i="m.copy"></button><span class="ok" id="cok" aria-live="polite"></span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="band" style="padding-top:0">
+  <div class="wrap">
+   <h2 data-i="m.t1h"></h2>
+   <div class="scroll"><table class="stack" id="t1"><thead><tr><th data-i="m.th1"></th><th data-i="m.th2"></th><th class="n" data-i="m.th3"></th><th class="n" data-i="m.th4"></th></tr></thead><tbody></tbody></table></div>
+   <p class="tnote" data-i="m.tnote"></p>
+  </div>
+ </section>
+ <section class="band" style="padding-top:0">
+  <div class="wrap cols">
+   <div><h3>CIREF</h3><p data-i="m.c1"></p><span class="ref" data-i="m.c1r"></span></div>
+   <div><h3>CIRET</h3><p data-i="m.c2"></p><span class="ref" data-i="m.c2r"></span></div>
+   <div><h3>ICI</h3><p data-i="m.c3"></p><span class="ref" data-i="m.c3r"></span></div>
+  </div>
+ </section>
+</div>
+</main>
+
+<footer class="band"><div class="wrap">
+ <div id="fmat" hidden><p data-i="f1"></p><p data-i="f2"></p></div>
+ <p>© <span id="year"></span> Andrea de los Reyes Moros</p>
+</div></footer>
+
+<script src="js/normativa.js"></script>
+<script src="js/contenido.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
