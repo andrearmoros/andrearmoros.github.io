@@ -31,7 +31,7 @@ function build(){
  <div><div class="blk"><h3 class="s">${c.sk}</h3>${c.skL.map(s=>`<p class="sk"><b>${s[0]}</b>${s[1]}</p>`).join('')}</div>
  <div class="blk"><h3 class="s">${c.add}</h3>${c.addL.map(s=>`<p class="sk">${s}</p>`).join('')}</div>
  <div class="blk"><h3 class="s">${c.lang}</h3><div class="lgs">${c.langL.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
- <div class="blk"><h3 class="s">${c.vol}</h3><p class="sk">${c.volT}</p></div></div>`;
+ <div class="blk"><h3 class="s">${c.vol}</h3><div class="lgs">${c.volL.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div></div></div>`;
  $('etype').innerHTML=T.map(t=>`<option value="${t.k}">${t[L]}</option>`).join('');
  $('amts').innerHTML=AM.map(a=>`<div class="amt" id="a-${a.k}"><label for="v-${a.k}">${a[L]}</label><input type="text" class="num" inputmode="decimal" id="v-${a.k}"></div>`).join('');
  AM.forEach(a=>{const el=$('v-'+a.k);el.addEventListener('input',()=>{S.v[a.k]=parse(el.value);render()});el.addEventListener('blur',()=>{el.value=fmt(S.v[a.k]||0)})});
