@@ -21,7 +21,8 @@ function build(){
  document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  $('chips').innerHTML=CHIPS[L].map(c=>`<li>${c}</li>`).join('');
  $('next').innerHTML=NEXT[L].map(c=>`<li>${c}</li>`).join('');
- $('tlist').innerHTML=`<li><a href="#materialidad">${D[L]['tools.mh']}</a></li>`+NEXT[L].map(c=>`<li><span class="off" aria-disabled="true">${c}<em>${D[L]['tools.nh']}</em></span></li>`).join('');
+ // Lista del desplegable Herramientas del menú de arriba
+ $('nlist').innerHTML=`<li><a href="#materialidad">${D[L]['tools.mh']}</a></li>`+NEXT[L].map(c=>`<li><span class="off" aria-disabled="true">${c}<em>${D[L]['tools.nh']}</em></span></li>`).join('');
  const c=CV[L];
  $('cv').innerHTML=`<div><div class="blk"><h3 class="s">${c.exp}</h3>${c.jobs.map(j=>`<div class="job"><h3>${j.t}</h3><span class="dt">${j.d}</span><span class="co">${j.c}</span><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
  <div class="blk"><h3 class="s">${c.edu}</h3>${c.eduL.map(j=>`<div class="job"><h3>${j.t}</h3><span class="dt">${j.d}</span><span class="co">${j.c}</span></div>`).join('')}</div></div>
@@ -87,7 +88,7 @@ function render(){
  $('warn').innerHTML=w.map(x=>`<div>${x}</div>`).join('');$('warn').classList.toggle('on',w.length>0);
  const ent=(S.name||(es?'la entidad':'the entity')).trim(),fy=(S.fy||'').trim(),tn=t[L];
  $('ctext').textContent=r.base<=0?(es?'Introduce un importe positivo en la magnitud de referencia para generar la conclusión.':'Enter a positive benchmark amount to generate the conclusion.'):es
-  ?`De conformidad con la Norma Técnica de la IGAE sobre la importancia relativa, la CIREF de ${ent}${fy?' para el ejercicio '+fy:''} se fija en ${eur(r.g)}, resultado de aplicar el ${pc(r.pct)} sobre ${rn.toLowerCase()} (${eur(r.base)}), al tratarse de ${t.a?t.a+' ':''}${tn.charAt(0).toLowerCase()+tn.slice(1)} de tamaño ${r.big?'grande':'mediano o pequeño'}. Atendiendo a una puntuación de ${r.score} puntos en los factores de riesgo, la CIRET se establece en el ${pc(r.cp)} de la CIREF (${eur(r.e)}) y el umbral de incorrecciones claramente insignificantes en el ${pc(S.ici)} de la CIREF (${eur(r.i)}).`
+  ?`De conformidad con la Norma Técnica de la IGAE sobre la importancia relativa, la CIREF de ${ent}${fy?' para el ejercicio '+fy:''} se fija en ${eur(r.g)}, resultado de aplicar el ${pc(r.pct)} sobre ${rn.toLowerCase()} (${eur(r.base)}), al tratarse de ${t.a?t.a+' ':''}${tn.charAt(0).toLowerCase()+tn.slice(1)} de tamaño ${r.big?'grande':'mediano o pequeño'}. Atendiendo a una puntuación de ${r.score} puntos en los factores de riesgo, la CIRET se establece en el ${pc(r.cp)} de la CIREF (${eur(r.e)}) y el umbral de partidas irrelevantes en el ${pc(S.ici)} de la CIREF (${eur(r.i)}).`
   :`In accordance with the IGAE Technical Standard on materiality, overall materiality (CIREF) for ${ent}${fy?' for the '+fy+' financial year':''} is set at ${eur(r.g)}, applying ${pc(r.pct)} to ${rn.toLowerCase()} (${eur(r.base)}), as the entity is classified as “${tn}” and is ${r.big?'large':'medium-sized or small'}. Based on a risk factor score of ${r.score} points, performance materiality (CIRET) is set at ${pc(r.cp)} of CIREF (${eur(r.e)}) and the clearly trivial threshold at ${pc(S.ici)} of CIREF (${eur(r.i)}).`;
  try{localStorage.setItem('ntir-v2',JSON.stringify(S))}catch(e){}
 }
@@ -119,9 +120,14 @@ $('rnd').addEventListener('change',e=>{S.rnd=e.target.checked;render()});
 $('reset').addEventListener('click',()=>{S=clone(EX);fill();render()});
 $('frm').addEventListener('submit',e=>e.preventDefault());
 $('copy').addEventListener('click',()=>copyTxt($('ctext').textContent,$('cok')));
-$('tlist').addEventListener('click',e=>{if(e.target.closest('a'))$('tmenu').open=false});
-document.addEventListener('click',e=>{if(!$('tmenu').contains(e.target))$('tmenu').open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tmenu').open){$('tmenu').open=false;$('tmenu').querySelector('summary').focus()}});
+// Desplegable de Herramientas del menú de arriba
+const dds=[...document.querySelectorAll('details.dd')];
+dds.forEach(d=>{
+ d.querySelector('.ddm').addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
+ d.addEventListener('toggle',()=>{if(d.open)dds.forEach(o=>{if(o!==d)o.open=false})});
+});
+document.addEventListener('click',e=>dds.forEach(d=>{if(!d.contains(e.target))d.open=false}));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;dds.forEach(d=>{if(d.open){d.open=false;d.querySelector('summary').focus()}})});
 $('cmail').addEventListener('click',()=>copyTxt(EMAIL,$('mok')));
 window.addEventListener('hashchange',route);
 

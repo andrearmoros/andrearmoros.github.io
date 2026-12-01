@@ -1,4 +1,4 @@
-# personal-website
+# andrearmoros.github.io
 
 Página web personal de Andrea de los Reyes Moros: CV y calculadora de importancia relativa (materialidad) para auditorías del sector público según la Norma Técnica de la IGAE.
 
@@ -18,4 +18,4 @@ Es una web estática: no necesita instalar nada. Para verla en tu ordenador, abr
 
 ## Publicación
 
-La web se publica con GitHub Pages desde la rama `main` en https://andrearmoros.github.io/personal-website/
+La web se publica con GitHub Pages desde la rama `main` en https://andrearmoros.github.io/
