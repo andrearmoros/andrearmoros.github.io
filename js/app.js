@@ -19,6 +19,8 @@ function build(){
  document.documentElement.lang=L;
  document.querySelectorAll('[data-i]').forEach(el=>{const v=D[L][el.dataset.i];if(v!==undefined)el.innerHTML=v});
  document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ // Botón de CV: cada idioma descarga su versión (docs/CV-es.pdf y docs/CV-en.pdf)
+ $('cvbtn').href=`docs/CV-${L}.pdf`;$('cvbtn').setAttribute('download',L==='es'?'CV_Andrea_de_los_Reyes_Moros.pdf':'CV_Andrea_de_los_Reyes_Moros_EN.pdf');
  $('chips').innerHTML=CHIPS[L].map(c=>`<li>${c}</li>`).join('');
  $('next').innerHTML=NEXT[L].map(c=>`<li>${c}</li>`).join('');
  // Lista del desplegable Herramientas del menú de arriba
@@ -104,8 +106,6 @@ async function copyTxt(txt,out){try{await navigator.clipboard.writeText(txt);out
 
 // Foto: si no existe img/foto.jpg, se quedan las iniciales
 const ph=$('foto');ph.addEventListener('error',()=>ph.remove());if(ph.complete&&!ph.naturalWidth)ph.remove();
-// Botón de CV: solo se muestra si existe docs/CV.pdf
-fetch('docs/CV.pdf',{method:'HEAD'}).then(r=>{if(r.ok)$('cvbtn').hidden=false}).catch(()=>{});
 
 $('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.lg button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('site-lang',L)}catch(e){}build()}));

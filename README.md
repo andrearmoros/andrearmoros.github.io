@@ -14,7 +14,7 @@ Es una web estática: no necesita instalar nada. Para verla en tu ordenador, abr
 | `js/normativa.js` | Los porcentajes y cuadros de la NTIR que usa la calculadora |
 | `js/app.js` | El funcionamiento (idioma, cálculo, navegación) |
 | `img/foto.jpg` | Tu foto (si no está, salen las iniciales) |
-| `docs/CV.pdf` | Tu CV para descargar (el botón solo aparece si el archivo existe) |
+| `docs/CV-es.pdf`, `docs/CV-en.pdf` | Tu CV en español e inglés (el botón descarga el del idioma elegido) |
 
 ## Publicación
 
